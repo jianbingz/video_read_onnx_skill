@@ -1,0 +1,41 @@
+=== 本地音视频理解 (VA Video Understand) ===
+
+[1/3] 硬件检测
+  ℹ️  未检测到 GPU/NPU，使用 CPU 推理（功能完整，速度较慢）
+  建议设备: CPU
+
+[2/3] Python 环境
+  ✅ venv 已存在: /mnt/workspace/.openvino/venv/va-video-understand
+  安装依赖（首次约需数分钟）...
+Using Python 3.11.11 environment at: /mnt/workspace/.openvino/venv/va-video-understand
+Checked 9 packages in 1.02s
+  验证关键包:
+    ✅ OpenVINO
+    ✅ ONNX Runtime
+    ✅ numpy
+    ✅ soundfile
+    ✅ Pillow
+    ✅ modelscope
+  ✅ 环境就绪: /mnt/workspace/.openvino/venv/va-video-understand
+  ✅ venv python: /mnt/workspace/.openvino/venv/va-video-understand/bin/python
+
+[3/3] 启动客户端
+  等待服务就绪 ...
+  推理设备: CPU
+
+======================================================================
+【语音转写】
+（已跳过 ASR）
+----------------------------------------------------------------------
+【画面理解】
+这张视频展示了一个充满童话色彩的夜晚森林场景。画面中，一只可爱的卡通狐狸和一只白色的兔子在月光下并肩站立，背景是巨大的满月和闪烁的星星。
+
+- **狐狸**：它有着橙色的皮毛，围着一条红色的围巾，尾巴蓬松且带有白色。它正抬头向上看，眼神中流露出好奇和期待。
+- **兔子**：它有着白色的毛发，穿着一件蓝色的背带裤，看起来很活泼。它正看着狐狸，脸上带着开心的笑容。
+
+- **环境**：
+    - 背景是深蓝色的夜空，
+======================================================================
+
+耗时: 55.8s | 设备: CPU
+结果已保存: /mnt/workspace/.codebuddy/skills/va-video-understand/test/result_noasr.txt

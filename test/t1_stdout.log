@@ -1,0 +1,47 @@
+=== 本地音视频理解 (VA Video Understand) ===
+
+[1/3] 硬件检测
+  ℹ️  未检测到 GPU/NPU，使用 CPU 推理（功能完整，速度较慢）
+  建议设备: CPU
+
+[2/3] Python 环境
+  ✅ venv 已存在: /mnt/workspace/.openvino/venv/va-video-understand
+  安装依赖（首次约需数分钟）...
+Using Python 3.11.11 environment at: /mnt/workspace/.openvino/venv/va-video-understand
+Checked 9 packages in 507ms
+  验证关键包:
+    ✅ OpenVINO
+    ✅ ONNX Runtime
+    ✅ numpy
+    ✅ soundfile
+    ✅ Pillow
+    ✅ modelscope
+  ✅ 环境就绪: /mnt/workspace/.openvino/venv/va-video-understand
+  ✅ venv python: /mnt/workspace/.openvino/venv/va-video-understand/bin/python
+
+[3/3] 启动客户端
+  等待服务就绪 ...
+  推理设备: CPU
+
+======================================================================
+【语音转写】
+小狐狸露露望着月亮出神,月亮婆婆住在哪呢?露露走近发光的森林,萤火虫为她照亮了路。她遇见小兔步步,他们一起去寻找月亮。两个小伙伴爬上最高的山丘,星光闪闪。月亮婆婆洒下暖暖的光,轻轻裹住了他们。
+----------------------------------------------------------------------
+【画面理解】
+这张图片展示了一个充满童话色彩的夜晚场景，画面中有一只可爱的橙色小狐狸和一只白色的小兔子。
+
+- **小狐狸露露**：她有着橙色的毛发，白色的口鼻和尾巴尖端，脖子上系着一条红色的围巾。她正站在一座发光的山丘上，仰望着天空中巨大的满月，眼神中流露出好奇和一丝期待。
+- **小兔子步步**：她穿着蓝色的背带裤，有着长长的白色耳朵，正好奇地看向小狐狸。
+
+**场景背景**：
+- 这是一个夜晚的森林，深蓝色的夜空点缀着星星，一轮巨大的满月高悬在树梢上方，散发着温暖的光芒。
+- 森林中生长着发光的蘑菇和野花，为静谧的夜晚增添了梦幻的氛围。
+
+**画面中的文字**：
+- 图片下方配有中文文字，描述了故事的情节：
+  - “小狐狸露露望着月亮出神，月亮婆婆住在哪呢？”
+  -
+======================================================================
+
+耗时: 65.1s | 设备: CPU
+结果已保存: /mnt/workspace/.codebuddy/skills/va-video-understand/test/result_full.txt

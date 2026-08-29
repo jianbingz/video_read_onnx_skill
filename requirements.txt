@@ -1,9 +1,23 @@
-# VA Video Understand — Python 依赖
-# 安装: uv pip install -r requirements.txt  或  python3 -m pip install -r requirements.txt
+# VA Video Understand — 本地音视频融合理解 / Local Video+Audio Understanding
+# 推理框架 Inference: OpenVINO™ (GPU/NPU/CPU) + ONNX Runtime (CPU fallback)
+# 模型下载 Model download: modelscope
+# 安装 Install: uv pip install -r requirements.txt
 
+# ---- 推理框架（AI PC 推荐：OpenVINO，优先释放 GPU / NPU 潜力）----
+openvino>=2025.0
+# OpenVINO 生态工具：ONNX -> OpenVINO IR 导出与量化
+optimum-intel>=1.18.0
+
+# ---- 运行时依赖 Runtime ----
 onnxruntime>=1.17.0
-transformers>=4.40.0
-tokenizers>=0.15.0
-numpy>=1.24.0
+numpy<2.0
 Pillow>=9.0.0
 soundfile>=0.12.0
+tokenizers>=0.15.0
+transformers>=4.40.0
+
+# ---- 模型下载（必须：首次运行自动拉取权重，支持断点续传）----
+modelscope>=1.15.0
+
+# 国内镜像加速（可选，取消注释使用）:
+# -i https://pypi.tuna.tsinghua.edu.cn/simple

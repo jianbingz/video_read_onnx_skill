@@ -1,0 +1,45 @@
+{
+  "venv_name": "va-video-understand",
+  "python_version": "3.11",
+  "mem_need_gb": 8.0,
+  "server_alive_timeout": 300,
+  "models": [
+    {
+      "model_id": "OpenVINO/Qwen3.5-0.8B-int4-ov",
+      "dir_name": "Qwen3.5-0.8B-int4-ov",
+      "framework": "openvino",
+      "precision": "INT4",
+      "role": "VL",
+      "required_files": [
+        "config.json",
+        "tokenizer.json",
+        "openvino_language_model.xml",
+        "openvino_language_model.bin",
+        "openvino_vision_embeddings_model.xml",
+        "openvino_vision_embeddings_model.bin",
+        "openvino_text_embeddings_model.xml",
+        "openvino_text_embeddings_model.bin",
+        "openvino_vision_embeddings_merger_model.xml",
+        "openvino_vision_embeddings_merger_model.bin",
+        "openvino_vision_embeddings_pos_model.xml",
+        "openvino_vision_embeddings_pos_model.bin"
+      ]
+    },
+    {
+      "model_id": "OpenVINO/whisper-medium-int8-ov",
+      "dir_name": "whisper-medium-int8-ov",
+      "framework": "openvino",
+      "precision": "INT8",
+      "role": "ASR",
+      "required_files": [
+        "config.json",
+        "tokenizer.json",
+        "preprocessor_config.json",
+        "openvino_encoder_model.xml",
+        "openvino_encoder_model.bin",
+        "openvino_decoder_model.xml",
+        "openvino_decoder_model.bin"
+      ]
+    }
+  ]
+}

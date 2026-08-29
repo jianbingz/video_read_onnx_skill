@@ -1,0 +1,15 @@
+{
+  "display_name": "本地音视频理解",
+  "display_description": "基于本地小模型、零云端依赖的视频+语音融合理解（OpenVINO / ONNX Runtime）",
+  "detail_describe": "在纯本地环境（localhost）完成视频的语音转写（ASR）与画面理解（VL），并把转写文本并入视觉模型的提示词，输出综合了“听到的台词”和“看到的画面”的理解结果。支持长视频分片转写与断点续传。全程不调用任何云端 API。",
+  "name": "va-video-understand",
+  "icon": "https://raw.githubusercontent.com/jianbingz/video_read_onnx_skill/main/assets/icon.png",
+  "use_cases": [
+    "把本地一段视频（mp4/mov/avi）总结成文字，同时用到画面和台词",
+    "长视频（几十分钟）自动分片转写语音，再做视觉融合理解",
+    "识别视频画面中的字幕/人物动作，并结合台词推断剧情",
+    "不方便上传到云端的隐私视频，在本地完成理解与总结"
+  ],
+  "author": "jianbingz",
+  "version": "1.0.0"
+}
