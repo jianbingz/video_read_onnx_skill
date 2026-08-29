@@ -33,12 +33,22 @@ description: CPU-only 本地音视频融合理解技能（ASR 转写 + 视觉理
 
 ## 0. 仓库与环境
 
+- **运行环境**：Ubuntu 20.04+（Linux x86_64），CPU-only，无需 GPU。
 - 仓库根目录：`/mnt/workspace/va_read/video_audio_read`
 - 所有命令都在该目录下执行：`cd /mnt/workspace/va_read/video_audio_read`
-- **用系统 python：`/usr/local/bin/python3`（3.11.x），不要建 venv**（项目没有 venv）。
-- 依赖已装：`onnxruntime`、`transformers`、`tokenizers`、`numpy`、`Pillow`、`soundfile`。
-- 需要 `ffmpeg` / `ffprobe`（抽帧、抽音频），系统已装。
+- **Python 3.11+**：本环境用 `/usr/local/bin/python3`（3.11.x）。如果用户环境有 `uv`，优先用 `uv` 管理 Python 和依赖；没有 uv 就用系统 python3 + pip。
+- **系统组件**：`ffmpeg` + `ffprobe`（抽帧、抽音频）。Ubuntu 安装：`sudo apt-get install -y ffmpeg`。
+- **Python 依赖**（见 `requirements.txt`，AI 可自动安装）：
+  `onnxruntime`、`transformers`、`tokenizers`、`numpy`、`Pillow`、`soundfile`
+  安装方式（任选）：
+  ```bash
+  # 方式 A: uv（推荐，自动管理 venv）
+  uv pip install -r requirements.txt
+  # 方式 B: 系统 pip
+  python3 -m pip install -r requirements.txt
+  ```
 - 代码在 `tools/`，是独立 CLI 脚本（无 build / linter / 测试框架）。
+- 模型权重在 `models/`（gitignored，不入库）。
 - ⚠️ `tools/up.sh` **当前不可用**（依赖不存在的脚本），不要用它，直接跑 python 入口。
 
 ---
@@ -221,7 +231,6 @@ cd /mnt/workspace/va_read/video_audio_read
 5. **mrope `position_ids`** 要复刻 HF `get_rope_index`：图片 token 用 3D `(t,h,w)` 坐标并叠加前置文本长度；图片后文本从 `max(spatial)+offset+1` 继续（不是 +1）。见 `onnx_vl.build_position_ids()`。
 6. **VL tokenizer 不能用 `AutoTokenizer`**（`extra_special_tokens` 是 list，transformers 4.55 期望 dict 会报错）。改用 `tokenizers.Tokenizer.from_file("tokenizer.json")` + 整数 token id。（ASR 用 `AutoTokenizer` 没问题。）
 7. **greedy 解码会死循环**（如"陆沉（陆沉（陆沉"）。`onnx_vl` 用 `repetition_penalty=1.1`；`onnx_asr` 在最后 24 token ≤3 个不同 token 时跳出。保留这些保护。
-8. **别用 Edit 工具写 `<|...|>` 字面量字符串**（会被改成乱码）。用整数 token id，或用 Write 工具写文件。
 
 ### 特殊 token id
 
