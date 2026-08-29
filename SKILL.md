@@ -17,6 +17,20 @@ description: CPU-only 本地音视频融合理解技能（ASR 转写 + 视觉理
 
 ---
 
+## 0. 配套脚本（优先使用）
+
+本技能自带 `scripts/` 目录，**优先调脚本而不是自己拼 python 命令**：
+
+| 脚本 | 用途 | 用法 |
+|------|------|------|
+| `scripts/check_env.sh` | 环境自检（python/依赖/ffmpeg/模型） | `bash scripts/check_env.sh` |
+| `scripts/install.sh` | 安装依赖 + 检查模型下载 | `bash scripts/install.sh` |
+| `scripts/run.sh` | 一键运行主流程（自动判断长视频加 `--asr-partial`） | `bash scripts/run.sh <视频> [参数]` |
+| `scripts/long_video.sh` | 长视频分步（先 ASR 落盘 → 再 VL 融合） | `bash scripts/long_video.sh <视频> [参数]` |
+
+> 脚本会自动定位仓库根目录、检查视频存在、长视频自动加增量落盘参数。
+> 如果脚本不可用（权限/路径问题），再回退到手动拼 python 命令（见 §2/§4）。
+
 ## 0. 仓库与环境
 
 - 仓库根目录：`/mnt/workspace/va_read/video_audio_read`
